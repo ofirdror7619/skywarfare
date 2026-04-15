@@ -1,0 +1,571 @@
+{
+  "game": {
+    "id": "missile-defense",
+    "title": "Missile Defense",
+    "version": "0.1.0",
+    "startingCityIntegrity": 100,
+    "startingWave": 1,
+    "startingCredits": 0,
+    "maxWaves": 999,
+    "waveIntroDurationMs": 1800,
+    "waveEndDelayMs": 2200,
+    "comboTimeoutMs": 3500,
+    "panicThreshold": 25,
+    "criticalThreshold": 50,
+    "concernThreshold": 75
+  },
+  "player": {
+    "baseStats": {
+      "reloadTimeMs": 1200,
+      "projectileSpeed": 900,
+      "blastRadius": 70,
+      "maxAmmo": 1,
+      "specialChargeRate": 1,
+      "radarStrength": 1,
+      "cityShield": 0,
+      "damageReduction": 0
+    },
+    "combo": {
+      "enabled": true,
+      "breakOnCityHit": true,
+      "breakOnMiss": false,
+      "timeoutMs": 3500,
+      "tiers": [
+        { "threshold": 3, "scoreMultiplier": 1.05, "creditBonus": 0, "specialChargeMultiplier": 1 },
+        { "threshold": 5, "scoreMultiplier": 1.1, "creditBonus": 5, "specialChargeMultiplier": 1 },
+        { "threshold": 10, "scoreMultiplier": 1.2, "creditBonus": 10, "specialChargeMultiplier": 1.15 },
+        { "threshold": 15, "scoreMultiplier": 1.3, "creditBonus": 20, "specialChargeMultiplier": 1.3 }
+      ]
+    }
+  },
+  "enemies": {
+    "basic": {
+      "id": "basic",
+      "label": "Basic Missile",
+      "hp": 1,
+      "speed": 120,
+      "cityDamage": 5,
+      "score": 100,
+      "credits": 20,
+      "spawnWeight": 10,
+      "tags": ["standard"]
+    },
+    "fast": {
+      "id": "fast",
+      "label": "Fast Missile",
+      "hp": 1,
+      "speed": 180,
+      "cityDamage": 4,
+      "score": 130,
+      "credits": 25,
+      "spawnWeight": 7,
+      "tags": ["fast"]
+    },
+    "heavy": {
+      "id": "heavy",
+      "label": "Heavy Missile",
+      "hp": 2,
+      "speed": 95,
+      "cityDamage": 10,
+      "score": 220,
+      "credits": 40,
+      "spawnWeight": 4,
+      "tags": ["armored"]
+    },
+    "split": {
+      "id": "split",
+      "label": "Split Missile",
+      "hp": 1,
+      "speed": 130,
+      "cityDamage": 6,
+      "score": 180,
+      "credits": 35,
+      "spawnWeight": 4,
+      "split": {
+        "enabled": true,
+        "children": 2,
+        "childType": "splitChild",
+        "triggerYRatio": 0.45
+      },
+      "tags": ["splitter"]
+    },
+    "splitChild": {
+      "id": "splitChild",
+      "label": "Split Child",
+      "hp": 1,
+      "speed": 150,
+      "cityDamage": 3,
+      "score": 60,
+      "credits": 10,
+      "spawnWeight": 0,
+      "tags": ["child"]
+    },
+    "zigzag": {
+      "id": "zigzag",
+      "label": "Zigzag Missile",
+      "hp": 1,
+      "speed": 145,
+      "cityDamage": 6,
+      "score": 160,
+      "credits": 30,
+      "spawnWeight": 2,
+      "movement": {
+        "pattern": "zigzag",
+        "amplitude": 50,
+        "frequency": 2.2
+      },
+      "tags": ["evasive"]
+    },
+    "stealth": {
+      "id": "stealth",
+      "label": "Stealth Missile",
+      "hp": 1,
+      "speed": 135,
+      "cityDamage": 7,
+      "score": 200,
+      "credits": 35,
+      "spawnWeight": 2,
+      "visibility": {
+        "alpha": 0.55,
+        "revealDistance": 260
+      },
+      "tags": ["stealth"]
+    },
+    "decoy": {
+      "id": "decoy",
+      "label": "Decoy",
+      "hp": 1,
+      "speed": 160,
+      "cityDamage": 1,
+      "score": 40,
+      "credits": 5,
+      "spawnWeight": 1,
+      "tags": ["decoy"]
+    },
+    "siege": {
+      "id": "siege",
+      "label": "Siege Missile",
+      "hp": 3,
+      "speed": 75,
+      "cityDamage": 20,
+      "score": 500,
+      "credits": 80,
+      "spawnWeight": 1,
+      "tags": ["boss", "armored"]
+    }
+  },
+  "rewards": {
+    "waveBaseByWave": [
+      100, 125, 150, 175, 200, 230, 260, 300, 340, 400,
+      450, 500, 560, 620, 700
+    ],
+    "bonuses": {
+      "noDamage": 100,
+      "accuracy85": 80,
+      "accuracy95": 140,
+      "comboMilestone5": 25,
+      "comboMilestone10": 60,
+      "comboMilestone15": 100,
+      "crisisClear": 150,
+      "newBestWave": 25
+    },
+    "meta": {
+      "perWaveCleared": 10,
+      "comboMilestone": 15,
+      "crisisWave": 30,
+      "specialChallenge": 20
+    }
+  },
+  "upgrades": {
+    "drawCount": 3,
+    "rerollsPerRun": 0,
+    "pools": {
+      "weapon": [
+        {
+          "id": "reload_speed",
+          "label": "Reload Speed",
+          "maxLevel": 5,
+          "effectType": "reloadTimeMultiplier",
+          "perLevel": -0.1,
+          "rarity": "common"
+        },
+        {
+          "id": "projectile_speed",
+          "label": "Projectile Speed",
+          "maxLevel": 5,
+          "effectType": "projectileSpeedMultiplier",
+          "perLevel": 0.15,
+          "rarity": "common"
+        },
+        {
+          "id": "blast_radius",
+          "label": "Blast Radius",
+          "maxLevel": 5,
+          "effectType": "blastRadiusMultiplier",
+          "perLevel": 0.12,
+          "rarity": "common"
+        },
+        {
+          "id": "precision_payload",
+          "label": "Precision Payload",
+          "maxLevel": 3,
+          "effectType": "directHitScoreMultiplier",
+          "perLevel": 0.15,
+          "rarity": "rare"
+        },
+        {
+          "id": "multi_launch",
+          "label": "Multi-Launch",
+          "maxLevel": 3,
+          "effectType": "extraProjectileChance",
+          "perLevel": 0.1,
+          "rarity": "rare"
+        },
+        {
+          "id": "magazine_capacity",
+          "label": "Magazine Capacity",
+          "maxLevel": 3,
+          "effectType": "maxAmmoFlat",
+          "perLevel": 1,
+          "rarity": "rare"
+        }
+      ],
+      "defense": [
+        {
+          "id": "city_repair",
+          "label": "City Repair",
+          "maxLevel": 5,
+          "effectType": "betweenWaveCityRepair",
+          "perLevel": 8,
+          "rarity": "common"
+        },
+        {
+          "id": "shield_capacity",
+          "label": "Shield Capacity",
+          "maxLevel": 5,
+          "effectType": "cityShieldFlat",
+          "perLevel": 8,
+          "rarity": "common"
+        },
+        {
+          "id": "damage_reduction",
+          "label": "Damage Reduction",
+          "maxLevel": 3,
+          "effectType": "cityDamageReduction",
+          "perLevel": 0.1,
+          "rarity": "rare"
+        },
+        {
+          "id": "emergency_barrier",
+          "label": "Emergency Barrier",
+          "maxLevel": 3,
+          "effectType": "freeHitBlockEveryNWaves",
+          "perLevel": 1,
+          "rarity": "epic"
+        },
+        {
+          "id": "radar_boost",
+          "label": "Radar Boost",
+          "maxLevel": 4,
+          "effectType": "radarStrengthMultiplier",
+          "perLevel": 0.2,
+          "rarity": "common"
+        }
+      ],
+      "tactical": [
+        {
+          "id": "combo_amplifier",
+          "label": "Combo Amplifier",
+          "maxLevel": 4,
+          "effectType": "comboBonusMultiplier",
+          "perLevel": 0.15,
+          "rarity": "rare"
+        },
+        {
+          "id": "credit_booster",
+          "label": "Credit Booster",
+          "maxLevel": 4,
+          "effectType": "creditsMultiplier",
+          "perLevel": 0.1,
+          "rarity": "rare"
+        },
+        {
+          "id": "overdrive_charge",
+          "label": "Overdrive Charge",
+          "maxLevel": 4,
+          "effectType": "specialChargeMultiplier",
+          "perLevel": 0.15,
+          "rarity": "rare"
+        },
+        {
+          "id": "threat_scanner",
+          "label": "Threat Scanner",
+          "maxLevel": 3,
+          "effectType": "priorityHighlight",
+          "perLevel": 1,
+          "rarity": "epic"
+        },
+        {
+          "id": "tactical_reroll",
+          "label": "Tactical Reroll",
+          "maxLevel": 2,
+          "effectType": "rerollsPerRunFlat",
+          "perLevel": 1,
+          "rarity": "epic"
+        }
+      ]
+    }
+  },
+  "abilities": {
+    "empPulse": {
+      "id": "empPulse",
+      "label": "EMP Pulse",
+      "chargeRequired": 100,
+      "effect": {
+        "type": "globalSlow",
+        "durationMs": 3000,
+        "slowMultiplier": 0.45
+      }
+    },
+    "airburst": {
+      "id": "airburst",
+      "label": "Airburst",
+      "chargeRequired": 110,
+      "effect": {
+        "type": "targetedExplosion",
+        "radius": 170,
+        "damage": 3
+      }
+    },
+    "emergencyShield": {
+      "id": "emergencyShield",
+      "label": "Emergency Shield",
+      "chargeRequired": 120,
+      "effect": {
+        "type": "cityShieldTemporary",
+        "durationMs": 5000,
+        "absorbsHits": 3
+      }
+    },
+    "overdrive": {
+      "id": "overdrive",
+      "label": "Overdrive",
+      "chargeRequired": 130,
+      "effect": {
+        "type": "playerBuff",
+        "durationMs": 5000,
+        "reloadMultiplier": 0.65,
+        "scoreMultiplier": 1.3
+      }
+    }
+  },
+  "waves": [
+    {
+      "wave": 1,
+      "durationSec": 35,
+      "spawnIntervalMs": 2600,
+      "enemyCounts": { "basic": 6 },
+      "events": [],
+      "upgradeAfterWave": true
+    },
+    {
+      "wave": 2,
+      "durationSec": 40,
+      "spawnIntervalMs": 2200,
+      "enemyCounts": { "basic": 8, "fast": 2 },
+      "events": [],
+      "upgradeAfterWave": true
+    },
+    {
+      "wave": 3,
+      "durationSec": 45,
+      "spawnIntervalMs": 2000,
+      "enemyCounts": { "basic": 6, "fast": 4, "heavy": 1 },
+      "events": [],
+      "upgradeAfterWave": true
+    },
+    {
+      "wave": 4,
+      "durationSec": 48,
+      "spawnIntervalMs": 1800,
+      "enemyCounts": { "basic": 8, "fast": 4, "heavy": 2 },
+      "events": [],
+      "upgradeAfterWave": true
+    },
+    {
+      "wave": 5,
+      "durationSec": 55,
+      "spawnIntervalMs": 1600,
+      "enemyCounts": { "basic": 6, "fast": 5, "heavy": 2, "split": 2 },
+      "events": ["crisis_lite"],
+      "upgradeAfterWave": true
+    },
+    {
+      "wave": 6,
+      "durationSec": 58,
+      "spawnIntervalMs": 1500,
+      "enemyCounts": { "basic": 8, "fast": 6, "heavy": 3, "split": 2 },
+      "events": [],
+      "upgradeAfterWave": true
+    },
+    {
+      "wave": 7,
+      "durationSec": 60,
+      "spawnIntervalMs": 1450,
+      "enemyCounts": { "fast": 5, "heavy": 4, "split": 4 },
+      "events": [],
+      "upgradeAfterWave": true
+    },
+    {
+      "wave": 8,
+      "durationSec": 63,
+      "spawnIntervalMs": 1400,
+      "enemyCounts": { "fast": 6, "heavy": 3, "split": 4, "zigzag": 3 },
+      "events": [],
+      "upgradeAfterWave": true
+    },
+    {
+      "wave": 9,
+      "durationSec": 66,
+      "spawnIntervalMs": 1350,
+      "enemyCounts": { "fast": 8, "split": 4, "zigzag": 3, "stealth": 2 },
+      "events": [],
+      "upgradeAfterWave": true
+    },
+    {
+      "wave": 10,
+      "durationSec": 75,
+      "spawnIntervalMs": 1300,
+      "enemyCounts": { "siege": 1, "fast": 8, "heavy": 3 },
+      "events": ["mini_boss"],
+      "upgradeAfterWave": true
+    },
+    {
+      "wave": 11,
+      "durationSec": 78,
+      "spawnIntervalMs": 1250,
+      "enemyCounts": { "fast": 10, "heavy": 5, "split": 4 },
+      "events": [],
+      "upgradeAfterWave": true
+    },
+    {
+      "wave": 12,
+      "durationSec": 82,
+      "spawnIntervalMs": 1200,
+      "enemyCounts": { "heavy": 6, "split": 6, "zigzag": 4, "stealth": 2 },
+      "events": ["blackout"],
+      "upgradeAfterWave": true
+    },
+    {
+      "wave": 13,
+      "durationSec": 86,
+      "spawnIntervalMs": 1150,
+      "enemyCounts": { "fast": 12, "zigzag": 4, "stealth": 4 },
+      "events": [],
+      "upgradeAfterWave": true
+    },
+    {
+      "wave": 14,
+      "durationSec": 90,
+      "spawnIntervalMs": 1100,
+      "enemyCounts": { "heavy": 8, "split": 5, "stealth": 3, "decoy": 2 },
+      "events": [],
+      "upgradeAfterWave": true
+    },
+    {
+      "wave": 15,
+      "durationSec": 100,
+      "spawnIntervalMs": 1050,
+      "enemyCounts": { "siege": 2, "fast": 8, "heavy": 4, "split": 4 },
+      "events": ["boss_climax"],
+      "upgradeAfterWave": true
+    }
+  ],
+  "events": {
+    "crisis_lite": {
+      "label": "Crisis Lite",
+      "bonusCredits": 75,
+      "bonusScoreMultiplier": 1.1
+    },
+    "mini_boss": {
+      "label": "Mini Boss",
+      "bonusCredits": 150,
+      "bonusScoreMultiplier": 1.2
+    },
+    "blackout": {
+      "label": "Blackout",
+      "radarStrengthMultiplier": 0.7,
+      "bonusCredits": 125,
+      "bonusScoreMultiplier": 1.15
+    },
+    "boss_climax": {
+      "label": "Boss Climax",
+      "bonusCredits": 250,
+      "bonusScoreMultiplier": 1.35
+    }
+  },
+  "metaProgression": {
+    "startingBonuses": [
+      {
+        "id": "starter_shield",
+        "label": "Starter Shield",
+        "cost": 50,
+        "effectType": "cityShieldFlat",
+        "value": 10
+      },
+      {
+        "id": "starter_credits",
+        "label": "Starter Credits",
+        "cost": 50,
+        "effectType": "startingCreditsFlat",
+        "value": 50
+      }
+    ],
+    "unlocks": [
+      {
+        "id": "unlock_split",
+        "conditionType": "reachWave",
+        "conditionValue": 5,
+        "reward": "enemy:split"
+      },
+      {
+        "id": "unlock_emp",
+        "conditionType": "reachWave",
+        "conditionValue": 8,
+        "reward": "ability:empPulse"
+      },
+      {
+        "id": "unlock_tactical_pool",
+        "conditionType": "reachWave",
+        "conditionValue": 10,
+        "reward": "upgradePool:tactical"
+      },
+      {
+        "id": "unlock_siege",
+        "conditionType": "reachWave",
+        "conditionValue": 12,
+        "reward": "enemy:siege"
+      },
+      {
+        "id": "unlock_precision_payload",
+        "conditionType": "combo",
+        "conditionValue": 15,
+        "reward": "upgrade:precision_payload"
+      }
+    ]
+  },
+  "ui": {
+    "resultsScreen": {
+      "showAccuracy": true,
+      "showLongestCombo": true,
+      "showCityIntegrity": true,
+      "showCreditsEarned": true,
+      "showBonuses": true
+    },
+    "threatIndicators": {
+      "greenDistance": 500,
+      "orangeDistance": 320,
+      "redDistance": 180
+    }
+  }
+}

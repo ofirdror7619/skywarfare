@@ -1,5 +1,6 @@
 import * as Phaser from 'phaser';
 import { GAME_CONFIG } from '../config/gameConfig.js';
+import { playSfx } from '../audio/AudioManager.js';
 
 /**
  * IronDome — the player-controlled launcher.
@@ -13,11 +14,15 @@ export default class IronDome {
    * @param {number} x  — world x (left flat area)
    * @param {number} y  — world y (ground level)
    */
-  constructor(scene, x, y) {
+  constructor(scene, x, y, options = {}) {
     this.scene = scene;
     this.x = x;
     this.y = y;
     this._cooldownUntil = 0;
+    this.baseCooldownMs = options.cooldownMs ?? GAME_CONFIG.IRON_DOME.COOLDOWN;
+    this.cooldownScale = 1;
+    this.cooldownMs = this.baseCooldownMs;
+    this.rocketSpeed = options.rocketSpeed ?? GAME_CONFIG.IRON_DOME.SPEED;
 
     // Sprite — anchored at bottom-center so it sits on the ground
     this.sprite = scene.add.image(x, y, 'iron-dome')
@@ -43,6 +48,11 @@ export default class IronDome {
     return Math.max(0, this._cooldownUntil - this.scene.time.now);
   }
 
+  setCooldownScale(scale = 1) {
+    this.cooldownScale = Phaser.Math.Clamp(scale, 0.45, 1);
+    this.cooldownMs = Math.max(200, this.baseCooldownMs * this.cooldownScale);
+  }
+
   /**
    * Fire an interceptor toward (targetX, targetY).
    * Returns the interceptor sprite, or null if on cooldown.
@@ -56,7 +66,7 @@ export default class IronDome {
     const now = this.scene.time.now;
     if (now < this._cooldownUntil) return null;
 
-    this._cooldownUntil = now + GAME_CONFIG.IRON_DOME.COOLDOWN;
+    this._cooldownUntil = now + this.cooldownMs;
 
     // Spawn point at the barrel tip
     const spawnX = this.x;
@@ -73,7 +83,7 @@ export default class IronDome {
 
     // Distance → travel duration so speed stays consistent
     const dist = flightDist;
-    const duration = (dist / GAME_CONFIG.IRON_DOME.SPEED) * 1000; // ms
+    const duration = (dist / this.rocketSpeed) * 1000; // ms
 
     // Create rocket as a plain (non-physics) image — tween drives movement
     const rocket = this.scene.add.image(spawnX, spawnY, 'iron-dome-rocket')
@@ -122,9 +132,10 @@ export default class IronDome {
 
     // Muzzle flash at launch
     this._muzzleFlash(spawnX, spawnY);
+    playSfx(this.scene, 'sfx-iron-dome-launch', 0.6, { seek: 0.1 });
 
     this.scene.events.emit('launcherFired', {
-      cooldownMs: GAME_CONFIG.IRON_DOME.COOLDOWN,
+      cooldownMs: this.cooldownMs,
       readyAt: this._cooldownUntil,
     });
 

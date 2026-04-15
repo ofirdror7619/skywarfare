@@ -6,22 +6,24 @@ import * as Phaser from 'phaser';
  * @param {Phaser.Scene} scene
  * @param {number} x
  * @param {number} y
- * @param {'large'|'small'} size
+ * @param {'large'|'small'|'impact'} size
  */
 export default class Explosion {
   constructor(scene, x, y, size = 'large') {
-    const count  = size === 'large' ? 18 : 8;
-    const speed  = size === 'large' ? 220 : 110;
-    const life   = size === 'large' ? 600 : 350;
-    const radius = size === 'large' ? 14  : 7;
+    const isImpact = size === 'impact';
+    const isLarge = size === 'large';
+    const count = isImpact ? 28 : isLarge ? 18 : 8;
+    const speed = isImpact ? 320 : isLarge ? 220 : 110;
+    const life = isImpact ? 760 : isLarge ? 600 : 350;
+    const radius = isImpact ? 22 : isLarge ? 14 : 7;
 
     // Core flash
     const flash = scene.add.circle(x, y, radius, 0xffffff, 1).setDepth(10);
     scene.tweens.add({
       targets: flash,
       alpha: 0,
-      scaleX: size === 'large' ? 3 : 2,
-      scaleY: size === 'large' ? 3 : 2,
+      scaleX: isImpact ? 3.8 : isLarge ? 3 : 2,
+      scaleY: isImpact ? 3.8 : isLarge ? 3 : 2,
       duration: 200,
       onComplete: () => flash.destroy(),
     });

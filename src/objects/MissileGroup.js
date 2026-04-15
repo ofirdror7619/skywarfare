@@ -18,22 +18,27 @@ export default class MissileGroup {
 
   /**
    * Spawn one incoming missile.
-   * @param {number} speed — pixels per second
+   * @param {number|object} speedOrOptions — pixels/sec or spawn options
    */
-  spawn(speed) {
+  spawn(speedOrOptions) {
     const { WIDTH, HEIGHT, SHOOT_ZONE } = GAME_CONFIG;
+    const options = typeof speedOrOptions === 'number'
+      ? { speed: speedOrOptions }
+      : (speedOrOptions || {});
+    const speed = options.speed ?? GAME_CONFIG.MISSILE.BASE_SPEED;
+    const missileType = options.missileType || {};
 
-    const spawnFromTop = Phaser.Math.Between(0, 1) === 0;
-    const startX = spawnFromTop
+    const spawnFromTop = options.spawnFromTop ?? (Phaser.Math.Between(0, 1) === 0);
+    const startX = options.startX ?? (spawnFromTop
       ? Phaser.Math.Between(SHOOT_ZONE.x1, SHOOT_ZONE.x2)
-      : SHOOT_ZONE.x2 + 20;
-    const startY = spawnFromTop
+      : SHOOT_ZONE.x2 + 20);
+    const startY = options.startY ?? (spawnFromTop
       ? SHOOT_ZONE.y1 - 20
-      : Phaser.Math.Between(SHOOT_ZONE.y1, SHOOT_ZONE.y2);
+      : Phaser.Math.Between(SHOOT_ZONE.y1, SHOOT_ZONE.y2));
 
     // Target: random point in the city zone (lower area of canvas)
-    const targetX = Phaser.Math.Between(WIDTH * 0.2, WIDTH * 0.95);
-    const targetY = HEIGHT - Phaser.Math.Between(40, 120);
+    const targetX = options.targetX ?? Phaser.Math.Between(WIDTH * 0.2, WIDTH * 0.95);
+    const targetY = options.targetY ?? (HEIGHT - Phaser.Math.Between(40, 120));
 
     const dx = targetX - startX;
     const dy = targetY - startY;
@@ -47,9 +52,22 @@ export default class MissileGroup {
     const missile = this.scene.add.image(startX, startY, 'iranian-rocket')
       .setDepth(3)
       .setRotation(renderedAngle)
-      .setScale(0.09);
+      .setScale(options.scale ?? missileType.scale ?? 0.09);
+
+    const appliedTint = options.tint ?? missileType.tint;
+    if (appliedTint) missile.setTint(appliedTint);
+    missile.setData('originalTint', appliedTint || null);
+    if (options.alpha || missileType.alpha) missile.setAlpha(options.alpha ?? missileType.alpha);
 
     this.group.add(missile);
+    missile.setData('typeKey', options.typeKey ?? missileType.key ?? 'basic');
+    missile.setData('hp', options.hp ?? missileType.hp ?? 1);
+    missile.setData('cityDamage', options.cityDamage ?? missileType.cityDamage ?? 1);
+    missile.setData('scoreValue', options.scoreValue ?? missileType.scoreValue ?? 100);
+    missile.setData('splitChildren', options.splitChildren ?? missileType.splitChildren ?? 0);
+    missile.setData('childTypeKey', options.childTypeKey ?? missileType.childTypeKey ?? null);
+    missile.setData('isDecoy', !!(options.isDecoy ?? missileType.isDecoy));
+    missile.setData('speedValue', speed);
 
     const trailGraphics = this.scene.add.graphics().setDepth(2);
     const trailHeadOffset = Math.max(missile.displayWidth, missile.displayHeight) * 0.34;

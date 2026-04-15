@@ -1,26 +1,28 @@
+import designConfig from './sky-warfare-config.json';
+
 export const GAME_CONFIG = {
   WIDTH: 1024,
   HEIGHT: 768,
 
   // Iron Dome settings
   IRON_DOME: {
-    SPEED: 600,
+    SPEED: 1050,
     RANGE: 450,
-    COOLDOWN: 3000,         // ms between shots
-    INTERCEPT_RADIUS: 30,   // px — proximity kill radius
+    COOLDOWN: 2200,         // ms between shots
+    INTERCEPT_RADIUS: 38,   // px — proximity kill radius
     DISPLAY_SCALE: 0.12,    // scale applied to iron-dome.png sprite
   },
 
   // Iron Dome launcher world position (left flat area of the background)
   // Adjust x/y to match the flat terrain in background.png
-  IRON_DOME_POS: { x: 160, y: 620 },
+  IRON_DOME_POS: { x: 230, y: 705 },
 
   // Incoming missile spawn zone (top/right area)
   SHOOT_ZONE: { x1: 340, y1: 10, x2: 1014, y2: 500 },
 
   // Incoming threat settings
   MISSILE: {
-    BASE_SPEED: 80,
+    BASE_SPEED: 160,
     SPEED_INCREMENT: 0,     // keep constant speed
     SPAWN_INTERVAL: 3000,   // ms between spawns
     SPAWN_INTERVAL_MIN: 3000,
@@ -45,15 +47,17 @@ export const GAME_CONFIG = {
 
   // Colors (hex numbers)
   COLORS: {
-    SKY_TOP: 0x0a0a1a,
-    SKY_BOTTOM: 0x1a1a3a,
-    GROUND: 0x2a5a2a,
-    CITY: 0x888888,
-    MISSILE: 0xff4444,
-    INTERCEPTOR: 0x44aaff,
-    EXPLOSION: 0xff8800,
-    HUD_TEXT: '#e0e0ff',
-    DANGER_TEXT: '#ff4444',
-    SUCCESS_TEXT: '#44ff88',
+    SKY_TOP: 0x050914,
+    SKY_BOTTOM: 0x0f1d33,
+    GROUND: 0x243329,
+    CITY: 0x738190,
+    MISSILE: 0xff5d57,
+    INTERCEPTOR: 0x3ce7ff,
+    EXPLOSION: 0xffaa4c,
+    HUD_TEXT: '#d8f4ff',
+    DANGER_TEXT: '#ff6b8b',
+    SUCCESS_TEXT: '#52ffc4',
   },
 };
+
+export const DESIGN_CONFIG = designConfig;

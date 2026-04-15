@@ -4,8 +4,11 @@ import backgroundUrl from '../assets/game/background.png?url';
 import iranianRocketUrl from '../assets/game/iranian-rocket.png?url';
 import ironDomeUrl from '../assets/game/iron-dome.png?url';
 import ironDomeRocketUrl from '../assets/game/iron-dome-rocket.png?url';
-import readyUrl from '../assets/game/ready.png?url';
-import notReadyUrl from '../assets/game/not-ready.png?url';
+import musicUrl from '../assets/audio/music.mp3?url';
+import alarmUrl from '../assets/audio/alarm.mp3?url';
+import iranianRocketBoomUrl from '../assets/audio/iranian-rocket-boom.mp3?url';
+import ironDomeRocketLaunchUrl from '../assets/audio/iron-dome-rocket-launch.mp3?url';
+import ironDomeRocketBoomUrl from '../assets/audio/iron-dome-rocket-boom.mp3?url';
 import openingLogoUrl from '../assets/opening/logo.png?url';
 
 /**
@@ -24,9 +27,12 @@ export default class PreloadScene extends Phaser.Scene {
     this.load.image('iranian-rocket', iranianRocketUrl);
     this.load.image('iron-dome',  ironDomeUrl);
     this.load.image('iron-dome-rocket', ironDomeRocketUrl);
-    this.load.image('ready-indicator', readyUrl);
-    this.load.image('not-ready-indicator', notReadyUrl);
     this.load.image('opening-logo', openingLogoUrl);
+    this.load.audio('bgm', musicUrl);
+    this.load.audio('sfx-alarm', alarmUrl);
+    this.load.audio('sfx-iranian-impact', iranianRocketBoomUrl);
+    this.load.audio('sfx-iron-dome-launch', ironDomeRocketLaunchUrl);
+    this.load.audio('sfx-iron-dome-boom', ironDomeRocketBoomUrl);
 
     // ── Future assets (uncomment when ready) ────────────────────────────────
     // this.load.audio('launch',    'assets/audio/launch.mp3');
