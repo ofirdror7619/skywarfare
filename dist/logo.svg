@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 160" width="520" height="160">
+  <defs>
+    <filter id="glow-blue" x="-20%" y="-40%" width="140%" height="180%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow-red" x="-20%" y="-40%" width="140%" height="180%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="scanlines" x="0" y="0" width="1" height="4" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="1" height="1" fill="rgba(0,0,0,0.18)"/>
+    </pattern>
+  </defs>
+
+  <!-- Icon: radar dome + interceptor -->
+  <path d="M18 130 A48 48 0 0 1 114 130" stroke="#44aaff" stroke-width="4" fill="none" stroke-linecap="round" filter="url(#glow-blue)"/>
+  <path d="M34 130 A32 32 0 0 1 98 130" stroke="#2266aa" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <rect x="56" y="112" width="20" height="18" fill="#334455" rx="3"/>
+  <rect x="60" y="108" width="12" height="6" fill="#445566" rx="2"/>
+  <rect x="64" y="70" width="5" height="42" fill="#6677aa" rx="2"/>
+  <circle cx="66" cy="68" r="4" fill="#44aaff" opacity="0.85" filter="url(#glow-blue)"/>
+  <line x1="68" y1="66" x2="108" y2="18" stroke="#44aaff" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 3" filter="url(#glow-blue)"/>
+  <polygon points="114,10 108,26 120,26" fill="#ff4444" filter="url(#glow-red)"/>
+  <rect x="110" y="26" width="8" height="16" fill="#cc2222" rx="1"/>
+  <polygon points="111,42 114,50 117,42" fill="#ff6600" opacity="0.8"/>
+  <circle cx="111" cy="16" r="10" fill="none" stroke="#ff8800" stroke-width="2" opacity="0.6"/>
+  <circle cx="111" cy="16" r="16" fill="none" stroke="#ff6600" stroke-width="1" opacity="0.3"/>
+  <line x1="104" y1="16" x2="118" y2="16" stroke="#ffdd44" stroke-width="1" opacity="0.7"/>
+  <line x1="111" y1="9" x2="111" y2="23" stroke="#ffdd44" stroke-width="1" opacity="0.7"/>
+
+  <!-- Title text -->
+  <text x="144" y="82" font-family="'Courier New', Courier, monospace" font-size="62" font-weight="bold" letter-spacing="4" fill="#44aaff" filter="url(#glow-blue)">SKY WARFARE</text>
+  <text x="148" y="122" font-family="'Courier New', Courier, monospace" font-size="38" font-weight="bold" letter-spacing="8" fill="#ff4444" filter="url(#glow-red)">IRON DOME</text>
+  <line x1="144" y1="90" x2="516" y2="90" stroke="#2255aa" stroke-width="1.5" opacity="0.6"/>
+
+  <!-- HUD corner ticks -->
+  <polyline points="2,14 2,2 14,2" stroke="#44aaff" stroke-width="2" fill="none" opacity="0.5"/>
+  <polyline points="506,2 518,2 518,14" stroke="#44aaff" stroke-width="2" fill="none" opacity="0.5"/>
+  <polyline points="2,146 2,158 14,158" stroke="#44aaff" stroke-width="2" fill="none" opacity="0.5"/>
+  <polyline points="506,158 518,158 518,146" stroke="#44aaff" stroke-width="2" fill="none" opacity="0.5"/>
+
+  <!-- CRT scanline overlay -->
+  <rect x="0" y="0" width="520" height="160" fill="url(#scanlines)" opacity="0.4"/>
+</svg>
